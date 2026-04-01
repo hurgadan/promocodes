@@ -1,0 +1,78 @@
+{
+  "name": "promocode",
+  "version": "0.0.1",
+  "description": "",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "build": "rimraf dist && nest build",
+    "dev": "npm run build && typeorm migration:run -d dist/database/data-source.js && nest start --watch",
+    "lint": "eslint \"src/**/*.ts\" --max-warnings=0",
+    "test:unit": "jest --testPathPatterns '\\.spec\\.ts$' --testPathIgnorePatterns '\\.e2e\\.spec\\.ts$'",
+    "test:e2e": "NODE_ENV=test npm run build && NODE_ENV=test typeorm migration:run -d dist/database/data-source.js && NODE_ENV=test jest --runInBand --testPathPatterns '\\.e2e\\.spec\\.ts$'",
+    "docker:dev": "docker compose -f ./docker-compose/docker-compose.yml -f ./docker-compose/docker-compose.dev.yml up -d",
+    "docker:test": "docker compose -f ./docker-compose/docker-compose.yml -f ./docker-compose/docker-compose.test.yml up -d"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.9",
+    "@nestjs/config": "^4.0.2",
+    "@nestjs/core": "^11.1.9",
+    "@nestjs/platform-express": "^11.1.9",
+    "@nestjs/swagger": "^11.2.3",
+    "@nestjs/typeorm": "^11.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.3",
+    "date-fns": "^4.1.0",
+    "dotenv": "^17.2.3",
+    "pg": "^8.16.3",
+    "rimraf": "^6.1.2",
+    "typeorm": "^0.3.28"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.3",
+    "@eslint/js": "^9.39.1",
+    "@faker-js/faker": "^9.9.0",
+    "@nestjs/cli": "^11.0.14",
+    "@nestjs/schematics": "^11.0.9",
+    "@nestjs/testing": "^11.1.9",
+    "@types/express": "^5.0.2",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.7",
+    "@types/supertest": "^6.0.2",
+    "@typescript-eslint/parser": "^8.48.1",
+    "eslint": "^9.18.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-prettier": "^5.5.5",
+    "jest": "^30.2.0",
+    "prettier": "^3.7.4",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.4.6",
+    "ts-loader": "^9.5.4",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1"
+  },
+  "jest": {
+    "moduleFileExtensions": [
+      "js",
+      "json",
+      "ts"
+    ],
+    "rootDir": "src",
+    "testRegex": ".*\\.spec\\.ts$",
+    "transform": {
+      "^.+\\.(t|j)s$": "ts-jest"
+    },
+    "collectCoverageFrom": [
+      "**/*.(t|j)s"
+    ],
+    "coverageDirectory": "../coverage",
+    "testEnvironment": "node",
+    "transformIgnorePatterns": [
+      "/node_modules/"
+    ]
+  }
+}

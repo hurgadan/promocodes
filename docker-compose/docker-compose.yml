@@ -1,0 +1,7 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: promocode
+      POSTGRES_PASSWORD: promocode
+      POSTGRES_DB: promocode
